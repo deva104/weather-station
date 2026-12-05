@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Reading</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Weather Station System</h1>
+
+    <div class="nav">
+      <a href="/">All Readings</a>
+      <a href="/add">Add Reading</a>
+    </div>
+
+    <h3>Add New Reading</h3>
+
+    <% if (errors.length > 0) { %>
+      <div class="error-box">
+        <ul>
+          <% errors.forEach(function (e) { %>
+            <li><%= e %></li>
+          <% }); %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form action="/add" method="POST">
+      <label>Station Name</label>
+      <input type="text" name="station" value="<%= data.station || '' %>">
+
+      <label>Date</label>
+      <input type="date" name="date" value="<%= data.date || '' %>">
+
+      <label>Temperature (&deg;C)</label>
+      <input type="number" step="any" name="temperature" value="<%= data.temperature || '' %>">
+
+      <label>Humidity (%)</label>
+      <input type="number" step="any" name="humidity" value="<%= data.humidity || '' %>">
+
+      <label>Wind Speed (km/h)</label>
+      <input type="number" step="any" name="wind" value="<%= data.wind || '' %>">
+
+      <button type="submit">Save Reading</button>
+    </form>
+  </div>
+</body>
+</html>
