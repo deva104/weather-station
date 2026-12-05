@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Station</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Weather Station System</h1>
+
+    <div class="nav">
+      <a href="/">All Readings</a>
+      <a href="/add">Add Reading</a>
+    </div>
+
+    <h3><%= heading %></h3>
+
+    <div class="summary">
+      <p>Total: <%= summary.total %></p>
+      <p>Avg Temp: <%= summary.avg %> &deg;C</p>
+      <p>Max Temp: <%= summary.max %> &deg;C</p>
+    </div>
+
+    <% if (readings.length == 0) { %>
+      <p class="empty">No readings found.</p>
+    <% } else { %>
+      <table>
+        <tr>
+          <th>Date</th>
+          <th>Station</th>
+          <th>Temp (&deg;C)</th>
+          <th>Humidity (%)</th>
+          <th>Wind (km/h)</th>
+        </tr>
+        <% readings.forEach(function (r) { %>
+        <tr>
+          <td><%= r.date %></td>
+          <td><a href="/station/<%= r.station %>"><%= r.station %></a></td>
+          <td><%= r.temperature %></td>
+          <td><%= r.humidity %></td>
+          <td><%= r.wind %></td>
+        </tr>
+        <% }); %>
+      </table>
+    <% } %>
+  </div>
+</body>
+</html>
